@@ -237,14 +237,8 @@ export async function plotMap({elementId, legendId, area, data, meta, value, uni
     features
   };
 
-  // ===== REMOVE ANY EXISTING MAP =====
-  if (map) {
-    map.remove();
-    map = null;
-  }
-
   // ===== CREATE THE MAP =====
-  map = new maplibregl.Map({
+  const map = new maplibregl.Map({
     container: elementId,
     style: "public/map/style-omt.json",
     center: [-6.7, 54.7],
